@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>LOK Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Top UI Bar -->
+        <header id="top-bar">
+            <button id="btn-menu" class="icon-btn" aria-label="Menu">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+            </button>
+            <div id="target-word-container">
+                <span id="target-word">LOK</span>
+            </div>
+            <div id="level-indicator">1-1</div>
+        </header>
+
+        <!-- Main Game Board -->
+        <main id="board-container">
+            <div id="isometric-layer">
+                <!-- Blocks will be injected here by JS -->
+                <canvas id="particles-canvas"></canvas>
+            </div>
+            <!-- Tutorial text overlay -->
+            <div id="tutorial-text" class="hidden">Keywords must be spelled in a straight line.</div>
+        </main>
+
+        <!-- Bottom UI Bar -->
+        <footer id="bottom-bar">
+            <button id="btn-undo" class="icon-btn action-btn disabled" aria-label="Undo">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg>
+            </button>
+            <button id="btn-redo" class="icon-btn action-btn disabled" aria-label="Redo">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M18.4 10.6C16.55 8.99 14.15 8 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16c1.05-3.19 4.06-5.5 7.6-5.5 1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z"/></svg>
+            </button>
+        </footer>
+    </div>
+    <script src="levels.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

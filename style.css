@@ -1,0 +1,222 @@
+:root {
+    --bg-color: #f5f5f5; /* Light gray/white background */
+    --text-black: #000000;
+    --text-dark-gray: #333333;
+    --block-white: #ffffff;
+    --block-black: #111111;
+    --border-dark: #222222;
+    --highlight-color: #e0e0e0;
+    --font-family: 'Inter', sans-serif;
+    
+    /* Isometric Grid Variables */
+    --block-size: min(15vw, 60px); 
+    --grid-gap: min(1vw, 5px);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-black);
+    font-family: var(--font-family);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+#game-container {
+    width: 100%;
+    max-width: 500px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-image: url('data:image/svg+xml,%3Csvg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="%23d6d6d6" fill-opacity="0.4" fill-rule="evenodd"%3E%3Ccircle cx="3" cy="3" r="1"/%3E%3C/g%3E%3C/svg%3E');
+}
+
+/* UI Bars */
+header, footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 1rem;
+    z-index: 100;
+}
+
+header {
+    font-weight: 800;
+    font-size: 1.2rem;
+}
+
+#target-word-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    transition: color 0.3s;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--text-black);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    transition: transform 0.1s ease, opacity 0.2s;
+}
+
+.icon-btn:active {
+    transform: scale(0.9);
+}
+
+.icon-btn.disabled {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* Main Game Area */
+#board-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    perspective: 1200px;
+}
+
+/* Isometric Wrapper */
+#isometric-layer {
+    position: relative;
+    display: grid;
+    gap: var(--grid-gap);
+    transform-style: preserve-3d;
+    transform: rotateX(60deg) rotateZ(-45deg);
+    transition: transform 0.3s ease-out;
+}
+
+/* 3D Block Container */
+.block-wrapper {
+    width: var(--block-size);
+    height: var(--block-size);
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+/* Inner block to handle translates */
+.block {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.15s ease-out;
+    cursor: pointer;
+}
+
+.block-wrapper.selected .block {
+    transform: translateZ(10px); /* Raise on selection */
+}
+
+/* The faces of the 3D block */
+.face {
+    position: absolute;
+    background: var(--block-white);
+    border: 1px solid var(--border-dark);
+}
+
+.face.top {
+    width: 100%;
+    height: 100%;
+    transform: translateZ(15px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: calc(var(--block-size) * 0.4);
+    font-weight: 800;
+    color: var(--text-black);
+}
+
+.face.front {
+    bottom: 0;
+    width: 100%;
+    height: 15px;
+    transform-origin: bottom;
+    transform: rotateX(-90deg);
+    background: #e0e0e0;
+}
+
+.face.right {
+    right: 0;
+    width: 15px;
+    height: 100%;
+    transform-origin: right;
+    transform: rotateY(90deg);
+    background: #cccccc;
+}
+
+/* Target tile distinction */
+.block-wrapper[data-char="#"] .face.top {
+    background: var(--bg-color); /* Lighter grey to indicate it's empty / target */
+}
+
+/* Blacked Out / Used state */
+.block-wrapper.used .face {
+    background: var(--block-black);
+    border-color: #333;
+}
+.block-wrapper.used .face.top {
+    color: var(--block-black); /* hide the letter */
+}
+.block-wrapper.used .block {
+    transform: translateZ(-10px); /* Lower than normal blocks */
+}
+
+/* Particle Canvas overlay */
+#particles-canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotateZ(45deg) rotateX(-60deg);
+    pointer-events: none;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Tutorial Text Overlay */
+#tutorial-text {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: var(--text-dark-gray);
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    text-align: center;
+    width: max-content;
+    max-width: 90%;
+    transition: opacity 0.3s ease;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
